@@ -1,0 +1,1394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<book part>
+   <body>
+   <target target-type="page" id="page_381">381</target>
+<document>
+    <part>Part II.</part>
+    <title>The Java Programming Language</title>
+</document>
+<document>
+<sec id="26">
+    <title>Basics</title>
+<p role="indent"> The Java programming language was developed in the early 1990s at Sun Microsystems 
+        by James Gosling, Mike Sheridan, and Patrick Naughton. Its original intention was 
+        to enable cable box sets to be more interactive. By the mid-90s, Java was retargeted 
+        toward the WWW. The first public release came on May 23, 1995 with the first Java 
+        Development Kit (JDK). Java 1.0 was released on January 23, 1996. As of 2014, Java 8 
+        is the current stable version</p>
+<p role="indent"> Today, Java is one of the most popular programming languages, consistently ranked 
+        among the top languages. It is owned and maintained by Oracle and is used in mobile 
+        devices (Android), desktop applications, and enterprise
+	systems.</p>
+<principles>
+        <point id="1">Simple, Object-oriented, familiar</point>
+        <point id="2">Robust and secure</point>
+        <point id="3">Architecture-neutral and portable</point>
+        <point id="4">High performance</point>
+        <point id="5">Interpreted, threaded and dynamic</point>
+    </principles>
+<p role="indent">
+            Java source code is compiled into an intermediate form called bytecode, which 
+            is executed by the JVM (Java Virtual Machine). This allows Java programs to run 
+            on any system that has a JVM Java supports automatic garbage collection, reducing the need for manual memory 
+            management.</p>
+<p role="indent">and freeing memory is part of the code that you write as a developer. Failure to handle
+memory management properly can lead to wasted resources (memory leaks), poor or
+unstable performance, and even more serious security issues (buffer overflows). In Java,
+there is no manual memory management. The JVM handles the allocation and clean upof memory automatically.
+In following with the five design principles, Java is similar in syntax to C (called “C-style
+syntax”). Executable statements are terminated by semicolons, code blocks are defined
+by opening/closing curly brackets, etc. Java is also fundamentally a class-based OOP
+language. With the exception of a few primitive types, in Java everything is a class or
+belongs to an class.</p>
+<titel>Hello World</titel>
+<p role="indent">The hallmark of an introduction to a new programming language is the Hello World!
+program. It consists of a simple program whose only purpose is to print out the message
+“Hello World!” to the user. The simplicity of the program allows the focus to be on the
+basic syntax of the language. It is also typically used to ensure that your development
+environment, compiler, runtime environment, etc. are functioning properly with a minimal
+example. A basic Hello World! program in Java can be found in Code Sample 26.1.</p>
+<p role="indent">We will not focus on any particular development environment, code editor, or any
+particular operating system, compiler, or ancillary standards in our presentation. However,
+as a first step, you should be able to write, compile, and run the above program
+on the environment you intend to use for the rest of this book. This may require
+that you download and install a JDK and IDE. Eclipse (http://eclipse.org/) is the
+industry standard, though IntelliJ (https://www.jetbrains.com/idea/) and NetBeans
+(https://netbeans.org/) are also popular.</p>
+<titel>Basic Elements</titel>
+<li>Using the Hello World! program as a starting point, we will now examine the basic
+elements of the Java language.</li>
+<titel>Basic Syntax Rules</titel>
+<p role="indent">Java’s syntax is adopted from C, referred to as “C-style syntax.” These elements include
+the following.Java is a statically typed language so variables must be declared along with their
+types before using them Strings are delimited with double quotes. Single characters, including special
+escaped characters are delimited by single quotes; "this is a string" , and
+these are characters In addition, Java uses Unicode (UTF-16 encoding) to represent characters. This is
+fully back-compatible with ASCII, but also allows you to specify Unicode characters
+using special escape sequences and hexadecimal encodings. For example, '\u4FFA'
+represents a Japanese character:</p>
+<p role="indent">Though not a syntactic requirement, the proper use of whitespace is important for good,
+readable code. Code inside code blocks is indented at the same indentation. Nested
+code blocks are indented further. Think of a typical table of contents or the outline of a
+formal paper or essay. Sections and subsections or points and subpoints all follow proper
+indentation with elements at the same level at the same indentation. This convention is
+used to organize code and make it more readable.</p>
+<titel>Program Structure</titel>
+<p role="indent">In Java, everything is a class or belongs to a class. A class is an extensible program or
+blueprint for creating objects. Objects are an integral part of OOP that we’ll explore later.
+However, to start out our programs will be simple enough that they can be contained in
+a single class. To declare a class, you use the following syntax.</p>
+<p role="indent">where the contents of the class are placed between the opening/closing curly brackets.
+In addition, a class must be placed in a Java source file with the same name. In our
+previous example, the class must be in a file named HelloWorld.java .
+When naming classes, the most commonly accepted naming convention is to use uppercase
+camel casing (also called PascalCase) in which each word in the name is capitalized
+including the first, Employee , SavingsAccount , ImageFile , etc. Class names (as
+well as their source file names) are case sensitive.</p>
+<p role="indent">Java code is organized into modules called packages. Packages are essentially directories
+(or folders) which follow a directory tree structure which allows subdirectories and
+separate directories at the same level. It all starts at the root directory called the
+“default” package.</p>
+<p role="indent">names of the directories that the file is located in, separated by a period. The declaration
+is terminated by a semicolon. For example, the package declaration,
+package unl.cse;would indicate that the file belongs in the directory cse which is a subdirectory of the
+directory unl . The absence of a package declaration will mean that the file is associated
+with the default directory.Packages allow you to organize source files and code functionality. Mathematics related
+classes can be placed in one package while image related classes can be placed in another,
+etc. It also provides separate name spaces for classes. There could be 3 or 4 different
+classes named List for example. They could not be located in the same directory; if
+you wanted to use one which one would you be referring to? By separating them into
+packages, they can all exist without conflict. When we want to use a particular one, we
+import that class with its fully qualified package name.</p>
+<titel>Imports</titel>
+<p role="indent">An import statement essentially “brings in” another class so that its methods and
+functionality can be used. For example, there is a class named Scanner (located in
+the package java.util ) that makes it easy to read input from the standard input. To
+include it in our program so that we can use its functionality, we wouldimport java.util.Scanner;
+Classes in the package java.lang (such as String and Math ) are considered standard
+and are imported by default without an explicit import statement.
+You may see some code that uses a wildcard like import java.util.*; which ends
+up importing every class in that package. This is generally considered bad practice. In
+general, code should be intentional and specific, importing every class even if they are
+not used goes against this principle.When naming packages, you must follow the general naming rules for identifiers (see below).
+Package names cannot begin with a number, no whitespace, etc. Moreover, the general con-
+vention for package names is to use lowercase underscore casing, here_is_an_example .
+Moreover, packages and subpackages follow the same convention as directories: the top
+most directory is the most general and subdirectories are more and more specific.</p>
+ <target target-type="page" id="page_388">388</target>
+    <table>
+        <row>
+            <function>Math.abs(x)</function>
+            <description>Absolute value function</description>
+        </row>
+        <row>
+            <function>Math.ceil(x)</function>
+            <description>
+	       <equation><!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:mo stretchy='false'>[</m:mo><m:mn>46.3</m:mn><m:mo stretchy='false'>]</m:mo><m:mo>=</m:mo><m:mn>47.0</m:mn></m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaai4waiaais
+  dacaaI2aGaaiOlaiaaiodacaGGDbGaeyypa0JaaGinaiaaiEdacaGG
+  UaGaaGimaaaa@3E96@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></equation>
+	    </description>
+        </row>
+        <row>
+            <function>Math.floor(x)</function>
+            <description>
+	       <equation><!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:mo stretchy='false'>[</m:mo><m:mn>46.3</m:mn><m:mo stretchy='false'>]</m:mo><m:mo>=</m:mo><m:mn>46.0</m:mn></m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaai4waiaais
+  dacaaI2aGaaiOlaiaaiodacaGGDbGaeyypa0JaaGinaiaaiAdacaGG
+  UaGaaGimaaaa@3E95@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></equation>
+	    </description>
+        </row>
+        <row>
+            <function>Math.cos(x)</function>
+            <description>Cosine function</description>
+        </row>
+        <row>
+            <function>Math.sin(x)</function>
+            <description>Sine function</description>
+        </row>
+        <row>
+            <function>Math.tan(x)</function>
+            <description>Tangent function</description>
+        </row>
+        <row>
+            <function>Math.exp(x)</function>
+            <description>
+	       <equation><!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:msup>
+    <m:mi>e</m:mi>
+    <m:mi>x</m:mi>
+   </m:msup>
+   <m:mi>e</m:mi><m:mo>=</m:mo><m:mn>2.71828..</m:mn></m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaamyzamaaCa
+  aaleqabaGaamiEaaaakiaadwgacqGH9aqpcaaIYaGaaiOlaiaaiEda
+  caaIXaGaaGioaiaaikdacaaI4aGaaiOlaiaac6caaaa@4094@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></equation>
+	    </description>
+        </row>
+        <row>
+            <function>Math.log(x)</function>
+            <description>
+	       <equation><!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:msup>
+    <m:mrow>
+     <m:mo stretchy='false'>(</m:mo><m:mi>x</m:mi><m:mo stretchy='false'>)</m:mo></m:mrow>
+    <m:mi>n</m:mi>
+   </m:msup>
+   </m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaaiikaiaadI
+  hacaGGPaWaaWbaaSqabeaacaWGUbaaaaaa@396E@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></equation>
+	    </description>
+        </row>
+        <row>
+            <function>Math.log10(x)</function>
+            <description>Logarithm base 10, log</description>
+        </row>
+        <row>
+            <function>Math.pow(x, y)</function>
+            <description>Power function, computes </description>
+        </row>
+        <row>
+            <function>Math.sqrt(x)</function>
+            <description>Square root function</description>
+        </row>
+    </table>
+<p role="indent">Several methods defined in the Java Math library. aThere are several versions
+of the absolute value method, one for each numeric type but all with the
+same name. ball trigonometric functions assume input is in radians, not
+degrees. cInput is assumed to be positive, x > 0.</p>
+<p role="indent">Several methods defined in the Java Math library. aThere are several versions
+of the absolute value method, one for each numeric type but all with the
+same name. ball trigonometric functions assume input is in radians, not
+degrees. cInput is assumed to be positive, x > 0.</p>
+<p role="indent">Every executable program has to have a beginning: a point at which the program starts
+to execute. In Java, a class may contain many variables and methods, but a class is only
+executable if it contains a main() method. When a Java class is compiled and the JVM
+is started, the JVM loads the class into memory and starts executing code contained in
+the main() method.In addition, our main() method takes an array of String types which serve to
+communicate any command line arguments provided to the program (review Section 2.4.4
+for details). The array, args stores the arguments as strings. The number of arguments
+provided can be determined using the length property of the array. Specifically,
+args.length is an integer indicating how many arguments were provided. This does
+not include the name of the program (class) itself as that is already
+be known to the programmer.</p>
+<p role="indent">To access any one argument, it will be necessary to index the array. The index for the
+first argument is zero, thus the first argument is args[0] , the second is args[1] , etc.
+The last one would be at args[args.length-1] .
+If a user is expected to provide numbers as input, they’ll need to be converted as the
+args array are only String types. To convert the arguments you can use parsing
+methods provided by the Integer and Double classes. An example:</p>
+<p role="indent">Comments can be written in a Java program either as a single line using two forward
+slashes, //comment or as a multiline comment using a combination of forward slash and
+asterisk: comment */ . With a single line comment, everything on the line after the
+forward slashes is ignored. With a multiline comment, everything in between the forward
+slash/asterisk is ignored. Comments are ultimately ignored so the amount of comments
+do not have an effect on the final executable code. Consider the following example.</p>
+<p role="indent">Most code editors and IDEs will present comments in a special color or font to distinguish
+them from the rest of the code (just as our example above does). Failure to close a
+multiline comment will likely result in a compiler error but with color-coded comments
+its easy to see the mistake visually.
+Another common comment style convention is the Javadoc (Java Documentation) style
+of comments. Javadoc style comments are multiline comments that begin with /** .
+The Javadoc framework allows you to markup your comments with tags and links so that
+documentation can be automatically generated and published. We will sometimes use
+this style, but we will not cover the details.</p>
+<titel>Variables</titel>
+<p role="indent">Java has 8 built-in primitive types supporting numbers (integers and floating point
+numbers), Booleans, and characters. Table 26.2 contains a complete description of these
+types. Each of these primitive types also has a corresponding wrapper class defined in
+the java.lang package. Wrapper classes provide object versions of each of these classes.
+The object versions have many utility methods that can be used in relation to their type.
+For example, the aforementioned Integer.parseInt() method is part of the Integer
+wrapper class.The wrapper classes, however, are different. These are objects, so when a reference is
+declared for them, by default, that reference refers to null . The keyword null is used
+to indicate a special memory address that represents “nothing.” In fact, the default value
+for any object type is null . Care must be taken when mixing primitive types and their
+wrapper classes (see below) as null references may result in a NullPointerException .
+Finally, instances of the wrapper classes are immutable. Once they are created, they
+cannot be changed. References can be made to refer to a different object, but the object’s
+value cannot be changed.</p>
+<p role="indent">Each declaration specifies the variable’s type followed by the identifier and ending with a
+semicolon. The identifier rules are fairly standard: a name can consist of lowercase and
+uppercase alphabetic characters, numbers, and underscores but may not begin with a
+numeric character. We adopt the modern camelCasing naming convention for variables
+in our code. In general, variables must be assigned a value before you can use them in
+an expression. You do not have to immediately assign a value when you declare them
+(though it is good practice), but some value must be assigned before they can be used or
+the compiler will issue an error.2</p>
+<titel>Operators</titel>
+<p role="indent">Java supports the standard arithmetic operators for addition, subtraction, multiplication,
+and division using  and / respectively. Each of these operators is a binary
+operator that acts on two operands which can either be literals or other variables and
+follow the usual rules of arithmetic when it comes to order of precedence (multiplication
+and division before addition and subtraction).</p>
+<p role="indent">In addition, you can mix the wrapper classes with their primitive types. You must be
+careful though. The wrapper classes are object references which can be null . If a null
+reference is used in an arithmetic expression, it will result in a NullPointerException
+which can be caught and handled (see Chapter 30). If not caught, it will end up being a
+fatal error.</p>
+<p role="indent">This works because of a mechanism called autoboxing (or autounboxing in this case). The
+wrapper class is acting like a “box”: it is an object that stores the value of a primitive
+type. When it gets used in an arithmetic expression, it gets “unboxed” and converted to
+a primitive type so that the arithmetic operation is performed on compatible primitive
+types. This is all done by the compiler and is completely transparent to us. However,
+that is the reason that we may get a NullPointerExcpetion . Our code actually gets
+converted from c = a + d; to c = a +d.doubleValue(); . The doubleValue()
+method returns a double primitive value. However, if d is null , you can’t call a
+method on it; thus the NullPointerException is thrown as a consequence.</p>
+<p role="indent">Special care must be taken when dealing with int types. For all four operators, if
+both operands are integers, the result will be an integer. For addition, subtraction, and
+multiplication this isn’t an issue, but for division it means that when we divide, say
+(10 / 20) , the result is not 0.5 as expected. The number 0.5 is a floating point number.
+As such, the fractional part gets truncated (cut off and thrown out) leaving only zero. In
+the code above, d = a / b; the variable d ends up getting the value zero because ofthis.</p>
+<p role="indent">Assigning a floating point number to an integer is not allowed in Java and attempting to
+do so will be treated as a compiler error. This is because Java does not support implicit
+type casts. However, you can do so if you provide an explicit type cast as in the code
+In this code, b + y is correctly computed as , but the explicit type cast
+(down to an integer) results in truncation. The .4 gets cutoff and d gets the value 23.
+Assigning an int value to a double variable is not a problem as the integer 2 becomes
+the floating point number 2.0.</p>
+<p role="indent">Java provides several ways to perform input and output operations with the standard
+input/output as part of the System class. The System class contains a standard output
+stream which can be accessed using System.out . It also has a standard input stream
+which can be accessed using System.in .
+For output, there are several methods that can be used but we’ll focus on System.out.println()
+and System.out.printf() . The first is for printing strings on a single line. The ln
+at the end indicates that the method will insert an endline character, \n for you. The
+second is a printf -style output method that takes placeholders like %d and %f (review
+Section 2.4.3 for details).The easiest way to read input is through the Scanner class. You can create a new
+instance of the Scanner class and associate it with the standard input using the following</p>
+<titel>Converting Units</titel>
+<li>Let’s write a program that will prompt the user to enter a temperature in degrees
+Fahrenheit and convert it to degrees Celsius using the formula</li>
+<equation><!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:mi>c</m:mi><m:mo>=</m:mo><m:mo stretchy='false'>(</m:mo><m:mi>F</m:mi><m:mo>&#x2212;</m:mo><m:mn>32</m:mn><m:mo stretchy='false'>)</m:mo><m:mo>.</m:mo><m:mfrac>
+    <m:mn>5</m:mn>
+    <m:mn>9</m:mn>
+   </m:mfrac>
+   </m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaam4yaiabg2
+  da9iaacIcacaWGgbGaeyOeI0IaaG4maiaaikdacaGGPaGaaiOlamaa
+  laaabaGaaGynaaqaaiaaiMdaaaaaaa@3EB4@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></equation>
+<p role="indent">We begin with the basic program outline which will include a package and class declaration.
+We’ll also need to read from the standard input, so we’ll import the Scanner class.
+We’ll want want our class to be executable, so we need to put a main() method in our
+class. Finally, we’ll document our program to indicate its purpose.</p>
+<titel>Computing Quadratic Roots</titel>
+ <target target-type="page" id="page_400">400</target>
+<p role="indent">Some programs require the user to enter multiple inputs. The prompt-input process can
+be repeated. In this example, consider asking the user for the coefficients, a, b, c to a
+quadratic polynomial,</p>
+<equation><!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:mi>a</m:mi><m:msup>
+    <m:mi>x</m:mi>
+    <m:mn>2</m:mn>
+   </m:msup>
+   <m:mo>+</m:mo><m:mi>b</m:mi><m:mi>x</m:mi><m:mo>+</m:mo><m:mi>c</m:mi></m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaamyyaiaadI
+  hadaahaaWcbeqaaiaaikdaaaGccqGHRaWkcaWGIbGaamiEaiabgUca
+  Riaadogaaaa@3D5E@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></equation>
+<p role="indent"><!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:mi>x</m:mi><m:mo>=</m:mo><m:mfrac>
+    <m:mrow>
+     <m:mo>&#x2212;</m:mo><m:mi>b</m:mi><m:munder accentunder='true'>
+      <m:mo>+</m:mo>
+      <m:mo stretchy='true'>&#xAF;</m:mo>
+     </m:munder>
+     <m:msqrt>
+      <m:mrow>
+       <m:msup>
+        <m:mi>b</m:mi>
+        <m:mn>2</m:mn>
+       </m:msup>
+       <m:mo>&#x2212;</m:mo><m:mn>4</m:mn><m:mi>a</m:mi><m:mi>c</m:mi></m:mrow>
+     </m:msqrt>
+     </m:mrow>
+    <m:mrow>
+     <m:mn>2</m:mn><m:mi>a</m:mi></m:mrow>
+   </m:mfrac>
+   </m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaamiEaiabg2
+  da9maalaaabaGaeyOeI0IaamOyamaamaaabaGaey4kaScaamaakaaa
+  baGaamOyamaaCaaaleqabaGaaGOmaaaakiabgkHiTiaaisdacaWGHb
+  Gaam4yaaWcbeaaaOqaaiaaikdacaWGHbaaaaaa@41EB@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></p>
+<p role="indent">Finally, we print the output using System.out.printf() . The full program can be
+found in Code Sample 26.4.This program was interactive. As an alternative, we could have read all three of the
+inputs as command line arguments, taking care that we need to convert them to floating
+point numbers. Lines 16–21 in the program could have been changed to</p>
+<p role="indent">Finally, think about the possible inputs a user could provide that may cause problems
+for this program. For example What if the user entered zero for a What if the user entered some combination such that b
+What if the user entered non-numeric  For the command line argument version, what if the user provided less than three
+arguments? Or more?How might we prevent the consequences of such bad input? How might we handle the
+event that a user enters bad input and how do we communicate these errors to the user?
+To start to resolve these issues, we’ll need conditionals.</p>
+</sec>
+</document>
+ <document>
+<sec id="27">
+   <titel>Conditionals</titel>
+<p role="indent">Java supports the basic if, if-else, and if-else-if conditional structures as well as switch
+statements. Java has Boolean types and logical statements are built using the standard
+logical operators for numeric comparisons as well as logical operators such as negations,
+And, and Or that can be used with Boolean types.</p>
+<titel>Logical Operators</titel>
+<p role="indent">Recall that Java has Boolean types built-in to the language using either the primitive type,
+boolean or its wrapper class Boolean . Moreover, the keywords true and false
+can be used to assign and check values. Because Java has Boolean types, it does not
+allow you to mix logical operators with numeric types. That is, code
+like the following is invalid.</p>
+<titel>Order of Precedence</titel>
+<p role="indent">At this point it is worth summarizing the order of precedence of all the operators that
+we’ve seen so far including assignment, arithmetic, comparison, and logical. Since all of
+these operators could be used in one statement, for exampl is important to understand the order in which each one gets evaluated. Table 27.3
+summarizes the order of precedence for the operators seen so far. This is not an exhaustive
+list of Java operators.</p>
+<titel>Comparing Strings and Characters</titel>
+<p role="indent">The comparison operators in Table 27.1 can also be used for single characters because
+of the nature of the ASCII text table (see Table 2.4). Each alphanumeric character,
+including the various symbols and whitespace characters, is associated with an integer 0–
+127. We can therefore write statements like ('A' < 'a') , which is true since uppercase
+letters are ordered before lowercase letters in the ASCII table ( 'A' is 65 and 'a' is 97
+and so 65 < 97 is true). Several more examples can be found in Table 27.4.Numeric comparison operators cannot be used to compare strings in Java. For example,we could not code something like ("aardvark" < "zebra") . The Java compiler would
+not allow you to do this because the comparison operator is for numeric types only.
+However, the following code would compile and run:</p>
+<p role="indent">but it wouldn’t necessarily give you what you want. To understand why this is okay,
+recall that a String is an object; the s and t variables are references to that object
+in memory. When we use the equality comparison, == we’re asking if s and t are
+the same memory address. In this case, likely they are not and so the result is false .
+However, similar code,</p>
+<titel>If, If-Else, If-Else-If Statements</titel>
+<p role="indent">Conditional statements in Java utilize the keywords if , else , and else if . Condi-
+tions are placed inside parentheses immediately after the if and else if keywords.
+Examples of all three can be found in Code Sample 27.1.
+The statement, if(x < 10) does not have a semicolon at the end. This is because it
+is a conditional statement that determines the flow of control and not an executable
+statement. Therefore, no semicolon is used. Suppose we made a mistake and did include
+a semicolon:</p>
+<p role="indent">Some compilers may give a warning, but this is valid Java; it will compile and it will run.
+However, it will end up printing x is less than 10 , even though x = 15! Recall that
+a conditional statement binds to the executable statement or code block immediately
+following it. In this case, we’ve provided an empty executable statement ended by the
+semicolon. The code is essentially equivalent to</p>
+<p role="indent">Which is obviously not what we wanted. The semicolon ended up binding to the empty
+executable statement, and the code block containing the print statement immediately
+followed, but was not bound to the conditional statement which is why the print statement
+executed regardless of the value of x.
+Another convention that we’ve used in our code is where we have placed the curly brackets.
+First, if a conditional statement is bound to only one statement, the curly brackets are
+not necessary. However, it is best practice to include them even if they are not necessary
+and we’ll follow this convention. Second, the opening curly bracket is on the same line as
+the conditional statement while the closing curly bracket is indented to the same level
+as the start of the conditional statement. Moreover, the code inside the code block is
+indented. If there were more statements in the block, they would have all been at the
+same indentation level.</p>
+<target target-type="page" id="page_408">408</target>
+<example>
+   <titel>Computing a Logarithm</titel>
+   <equation><!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:mo stretchy='false'>(</m:mo><m:mi>x</m:mi><m:mo stretchy='false'>)</m:mo></m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaaiikaiaadI
+  hacaGGPaaaaa@384E@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></equation>
+<equation><!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:msub>
+    <m:mrow>
+     <m:mi>log</m:mi></m:mrow>
+    <m:mi>b</m:mi>
+   </m:msub>
+   <m:mo stretchy='false'>(</m:mo><m:mi>x</m:mi><m:mo stretchy='false'>)</m:mo><m:mo>=</m:mo><m:mfrac>
+    <m:mrow>
+     <m:msub>
+      <m:mrow>
+       <m:mi>log</m:mi></m:mrow>
+      <m:mi>a</m:mi>
+     </m:msub>
+     <m:mo stretchy='false'>(</m:mo><m:mi>x</m:mi><m:mo stretchy='false'>)</m:mo></m:mrow>
+    <m:mrow>
+     <m:msub>
+      <m:mrow>
+       <m:mi>log</m:mi></m:mrow>
+      <m:mi>a</m:mi>
+     </m:msub>
+     <m:mo stretchy='false'>(</m:mo><m:mi>b</m:mi><m:mo stretchy='false'>)</m:mo></m:mrow>
+   </m:mfrac>
+   </m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaciiBaiaac+
+  gacaGGNbWaaSbaaSqaaiaadkgaaeqaaOGaaiikaiaadIhacaGGPaGa
+  eyypa0ZaaSaaaeaaciGGSbGaai4BaiaacEgadaWgaaWcbaGaamyyaa
+  qabaGccaGGOaGaamiEaiaacMcaaeaaciGGSbGaai4BaiaacEgadaWg
+  aaWcbaGaamyyaaqabaGccaGGOaGaamOyaiaacMcaaaaaaa@49BF@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></equation>
+<p role="indent">If we can compute some base a, then we can compute any base b. Fortunately we have
+such a solution. Recall that the standard library provides a function to compute the
+natural logarithm, Math.log() . This is one of the fundamentals of problems solving: if
+a solution already exists, use it. In this case, a solution exists for a different, but similar
+problem (computing the natural logarithm), but we can adapt the solution using the
+change of base formula. In particular, if we have variables b (base) and x , we can
+compute logbHowever, we have a problem similar to the examples in the previous section. The user
+could enter invalid values such as (logarithms are undefined
+for non-positive values in any base). We want to ensure that b > 1 and x > 0. With
+conditionals, we can now do this. Once we have read in the input from the user we can
+make a check for good input using an if statement.</p>
+<p role="indent">This code has something new: System.exit(1) . The exit() function immediately
+terminates the program regardless of the rest of the code that it may remain. The
+argument passed to exit() is an integer that represents an error code. The convention
+is that zero indicates “no error” while non-zero values indicate some error. This is a
+simple way of performing error handling: if the user provides bad input, we inform
+them and quit the program, forcing them to run it again and provide good input. By
+prematurely terminating the program we avoid any illegal operation that
+would give abad result Code Sample 27.2. The program also takes the input as command line arguments. Now
+that we have conditionals, we can actually check that the correct number of arguments
+was provided by the user and quit in the event that they don’t provide
+the correct number..</p>
+</example>
+<titel>Life & Taxes</titel>
+<p role="indent">Let’s adapt the conditional statements we developed in Section 3.6.4 into a full Java
+program. The first thing we need to do is establish the variables we’ll need and read
+them in from the user. At the same time we can check for bad input (negative values)
+for both the inputs.Next, we can code a series of if-else-if statements for the income range. By placing the
+ranges in increasing order, we only need to check the upper bounds just as in the originalexample.</p>
+<p role="indent">Next we compute the child tax credit, taking care that it does not exceed $3,000. A
+conditional based on the number of children should suffice as at this point in the program
+we already know it is zero or greater.Finally, we need to ensure that the credit does not exceed the total tax liability (the
+credit is non-refundable, so if the credit is greater, the tax should
+only be zero, notnegative).</p>
+<titel>Quadratic Roots Revisited</titel>
+<p role="indent">Let’s return to the quadratic roots program we previously designed that uses the quadratic
+equation to compute the roots of a quadratic polynomial by reading coefficients a, b, c
+in from the user. One of the problems we had previously identified is if the user enters
+“bad” input: if a = 0, we would end up dividing by zer we can now check for these issues and exit with
+an error message.Another potential case we might want to handle differently is when there is only one
+distinct rootcan print a different, more specific message to the user.
+The full program can be foundin Code Sample 27.4.</p>
+<equation>
+<!-- MathType@Translator@5@5@MathML2 (m namespace).tdl@MathML 2.0 (m namespace)@ -->
+<m:math display='block'>
+ <m:semantics>
+  <m:mrow>
+   <m:msup>
+    <m:mi>b</m:mi>
+    <m:mn>2</m:mn>
+   </m:msup>
+   <m:mo>&#x2212;</m:mo><m:mn>4</m:mn><m:mi>a</m:mi><m:mi>c</m:mi><m:mo>&#x003C;</m:mo><m:mn>0</m:mn></m:mrow>
+  <m:annotation encoding='MathType-MTEF'>MathType@MTEF@5@5@+=
+  feaahKart1ev3aaatCvAUfeBSjuyZL2yd9gzLbvyNv2CaerbuLwBLn
+  hiov2DGi1BTfMBaeXatLxBI9gBaerbd9wDYLwzYbItLDharqqtubsr
+  4rNCHbGeaGqiVu0Je9sqqrpepC0xbbL8F4rqqrFfpeea0xe9Lq=Jc9
+  vqaqpepm0xbba9pwe9Q8fs0=yqaqpepae9pg0FirpepeKkFr0xfr=x
+  fr=xb9adbaqaaeGaciGaaiaabeqaamaabaabaaGcbaGaamOyamaaCa
+  aaleqabaGaaGOmaaaakiabgkHiTiaaisdacaWGHbGaam4yaiabgYda
+  8iaaicdaaaa@3D09@
+  </m:annotation>
+ </m:semantics>
+</m:math>
+<!-- MathType@End@5@5@ --></equation>
+</sec>
+</document>
+<document>
+   <target target-type="page" id="page_415">415</target>
+   <sec id="8">
+      <titel>Loops</titel>
+<p role="indent">Java supports while loops, for loops, and do-while loops using the keywords while , for ,
+and do (along with another while ). Continuation conditions for loops are enclosed
+in parentheses, (...) and the blocks of code associated with the loop are enclosed in
+curly brackets.Code Sample 28.1 contains an example of a basic while loop in C. Just as with conditional
+statements, our code styling places the opening curly bracket on the same line as the
+while keyword and continuation condition. The inner block of code is also indented
+and all lines in the block are indented to the same level.
+In addition, the continuation condition does not have a semicolon since it is not an
+executable statement. Just as with an if-statement, if we had included a semicolon it
+would have led to unintended results. Consider the following:</p>
+<titel>For Loops</titel>
+<p role="indent">Semicolons are placed at the end of the initialization and continuation condition, but not
+the iteration statement. Just as with while loops, the opening curly bracket is placed on
+the same line as the for keyword. Code within the loop body is indented, all at the
+same indentation level.
+Another observation: the declaration of the counter variable i was done in the initializa-
+tion statement. This scopes the variable to the loop itself. The variable i is valid inside
+the loop body, but will be out-of-scope after the loop body. It is possible to declare the
+variable prior to the loop, but the variable i would have a much larger scope. It is best
+practice to limit the scope of variables only to where they are needed. Thus, we will
+write our loops as above.</p>
+<titel>Do-While Loops</titel>
+<p role="indent">Finally, Java supports do-while loops. Recall that the difference between a while loop
+and a do-while loop is when the continuation condition is checked. For a while loop it is
+prior to the beginning of the loop body and in a do-while loop it is at the end of the
+loop. This means that a do-while always executes at least once. An example can be
+found in Code Sample 28.4.
+The opening curly bracket is again on the same line as the keyword do . The while
+keyword and continuation condition are on the same line as the closing curly bracket.
+In a slight departure from previous syntax, a semicolon does appear at the end of the
+continuation condition even though it is not an executable statement.</p>
+<titel>Enhanced For Loops</titel>
+<p role="indent">Java also supports foreach loops (which were introduced in JDK 1.5.0) which Java refers
+to as “Enhanced For Loops.” Foreach loops allow you to iterate over each element in a
+collection without having to define an index variable or otherwise “get” each element.
+We’ll revisit these concepts in detail in Chapter 31, but let’s take a look at a couple of
+examples.An enhanced for loop in Java still uses the keyword for but uses different syntax for
+its control. The example in Code Sample 28.5 illustrates this syntax: (int a : arr) .
+The last element of this syntax is a reference to the collection that we want to iterate
+over. The first part is the type and local reference variable that the loop will use.</p>
+<p role="indent">The code (int a : arr) should be read as “for each integer element a in the collection
+arr ...” Within the enhanced for loop, the variable a will be automatically updated for
+you on each iteration. Outside the loop body, the variable a is out-of-scope.
+Java allows you to use an enhanced for loop with any array or collection (technically,
+anything that implements the Iterable interface). One example is a List , an ordered
+collection of elements. Code Sample 28.6 contains an example.</p>
+<example>
+   <titel>Normalizing a Number</titel>
+<p role="indent">Let’s revisit the example from Section 4.1.1 in which we normalize a number by continually
+dividing it by 10 until it is less than 10. The code in Code Sample 28.7 specifically refers
+to the value 32145.234 but would work equally well with any</p>
+</example>
+<titel>Summation</titel>
+<p role="indent">Let’s revisit the example from Section 4.2.1 in which we computed the sum of integers10. The code is presented in Code Sample 28.8
+We could have easily generalized the code somewhat. Instead of computing a sum up to
+a particular number, we could have written it to sum up to another variable n , in which
+case the for loop would instead look like the following.</p>
+<titel>Nested Loops<titel>
+<p role="indent">Recall that you can write loops within loops by nesting them. The inner loop will execute
+fully for each iteration of the outer loop. An example of two nested of loops in Java can
+be found in Code Sample 28.9.</p>
+<p role="indent">However, recall that we may have problems due to accuracy. The monthly payment
+could come out to be a fraction of a cent, say $43.871. For accuracy, we need to ensure
+that all of the figures for currency are rounded to the nearest cent. The standard math
+library does have a Math.round() function, but it only rounds to the nearest whole
+number, not the nearest 100th.
+However, we can adapt the “off-the-shelf” solution to fit our needs. If we take the number,
+multiply it by 100, we get 4387.1 which we can now round to the nearest whole number,
+giving us 4387. We can then divide by 100 to get a number that has been rounded to
+the nearest 100th! In Java, we could simply do the following.
+monthlyPayment = Math.round(monthlyPayment</p>
+<p role="indent">We can use the same trick to round the monthly interest payment and any other number
+expected to be whole cents. To output our numbers, we use System.out.printf() and
+take care to align our columns to make make it look nice. To finish our adaptation, we
+handle the final month separately to account for an over/under payment due to rounding.
+The full solution can be found in Code Sample 28.10.</p>
+</sec>
+</document>
+<document>
+   <sec id="9">
+      <titel>Methods</titel>
+<p role="indent">As an object-oriented programming language, functions in Java are usually referred to
+as methods and are essential to writing programs. The distinction is that a function is
+usually a standalone element while methods are functions that are members of a class.
+In Java, since everything is a class or belongs to a class, standalone functions cannot be
+defined.In Java you can define your own methods, but they need to be placed within a class.
+Usually methods that act on data in the class (or instances of the class, see Chapter 34)
+or have common functionality are placed into one class. For example, all the basic math
+methods are part of the java.lang.Math class. It is not uncommon to place similar
+methods together into one “utility” class.
+Java supports method overloading, so within the same class you can define multiple
+methods with the same name as long as they differ in either the number (also called
+arity) or type of parameters. For example, in the java.lang.Math class, there are
+3 versions of the absolute value method, abs() , one that takes/returns an int , one
+that takes/returns a double and one for float types. Naming conflicts can easily be
+solved by ensuring that you place your methods in a class/package that is unique to yourapplication.</p>
+<p role="indent">In Java, the 8 primitive types ( int , double , char , boolean , etc.) are always passed
+by value. All object types, however, such as the wrapper classes Integer , Double as
+well as String , etc. are passed by reference. That is, the memory address in the JVM
+is passed to the method. This is done for efficiency. For objects that are “large” it would
+be inefficient to copy the entire object into the call stack in order to pass it to a method.
+Though object types are passed by reference, the method cannot necessarily change
+them. Recall that the wrapper classes Integer , Double and the String class are all
+immutable, meaning that once created they cannot be modified. Though they are passed
+by reference, the method that receives them cannot change them.</p>
+<titel>Defining Methods</titel>
+<p role="indent">Defining methods is fairly straightforward. First you create a class to place them in.
+Then you provide the method signature along with the body of the method. In addition,
+there are several modifiers that you can place in the method signature to specify its
+visibility and whether or not the method “belongs” to the class or to instances of the
+class. This is a concept we’ll explore in Chapter 34. For now, we’ll only focus on what is
+needed to get started.Typically, the documentation for methods is included with the method definition using
+“Javadoc” style comments. Consider the following examples.</p>
+<p role="indent">In each of the examples above, the first modifier keyword we used was public . This
+makes the method visible to all other parts of the code base. Any other piece of code can
+invoke the method and take advantage of the functionality it provides. Alternatively, we
+could have used the keywords private (which makes it visible only to other methods in
+the same class) protected or “package protected” by omitting the modifier altogether.
+We will want our methods to be available to other classes, so we’ll make most of them
+public . The second modifier is static which makes it so that the method belongs
+to the class itself rather than instances of the class. We discuss visibility keywords and
+instances in detail in Chapter 34. For now, we will make all of our methods static .
+After the modifiers, we provide the method signature including the return type, its
+identifier (name), and its parameter list. Method names must follow the same naming rules
+as variables: they must begin with an alphabetic character and may contain alphanumeric
+characters as well as underscores. However, using modern coding conventions we name
+methods using lower camel casing. Immediately after the signature we provide a method
+body which contains the code that will be run upon invocation of the method. The
+method body is enclosed using opening/closing curly brackets.</p>
+<titel>Void Methods</titel>
+<p role="indent">The keyword void can be used in Java to indicate a method does not return a value,
+in which case it is called a “void method.” Though it is not necessary, it is still good
+practice to include a return statement.In the example above, we’ve also illustrated how to define a method that has no input
+parameters.</p>
+<titel>Using Methods</titel>
+<p role="indent">Once a method has been defined in a class, you can make use of the method as follows.
+First, you may need to import the class itself depending on where it is. For example,
+suppose that the examples we’ve presented so far are contained in a class named Utils
+(short for “utilities”) which is in a package named unl.cse . Then in the class in which
+we want to call some of these functions we would import it using
+import unl.cse.Utils;prior to the class declaration. Once the class has been imported, we can invoke a method
+in the class by first referencing the class and using the dot operator to access one of its
+methods. For example,</p>
+<p role="indent">The Utils.methodName() syntax is used because the methods are static –they belong
+to the class and so must be invoked through the class using the class’s name. We’ve
+previously seen this syntax when using System. or Math. with the standard JDK
+library functions.</p>
+<titel>Passing By Reference</titel>
+<p role="indent">Java does not allow you the ability to specify if a variable is passed by reference or by
+value. Instead, all primitive types are passed by value while all object types are passed
+by reference. Moreover, most of the built-in types such as Integer and String are
+immutable, even though they are passed by reference, any method that receives them
+cannot change them. Only if the passed object is mutable can the method make changes
+to it (by invoking its methods).
+As an example, consider the following piece of code. The StringBuilder class is a
+mutable string object. You can change the string contents stored in a StringBuilder
+by calling one of its many methods such as append() , which will add whatever string
+you give it to the end.</p>
+<p role="indent">In the main method, we create two objects, a String and a StringBuilder and
+pass it to a method that makes changes to both by appending " world!" to them.
+Understand what happens here though. The first line in change() actually creates a
+new string and then changes what the parameter variable s references. The reference
+to the original string, "Hello" is lost and replaced with the new string. In contrast,
+the StringBuilder instance is actually changed via its append() method
+but is still the same object.</p>
+ <target target-type="page" id="page_428">428</target>
+<example>
+   <titel>Generalized Rounding</titel>
+<p role="indent">Recall that the math library provides a Math.round() method that rounds a number
+to the nearest whole number. We’ve had need to round to cents as well. We now have
+the ability to write a method to do this for us. Before we do, however, let’s think more
+generally. What if we wanted to round to the nearest tenth? Or what if we wanted to
+round to the nearest 10s or 100s place? Let’s write a general purpose rounding method
+that allows us to specify which decimal place to round to.
+The most natural input would be to specify the place using an integer exponent. That
+is, if we wanted to round to the nearest tenth, then we would pass it −1 as 0.1 = 10−1
+,2 if we wanted to round to the nearest 100th, etc. In the other direction, passing
+in 0 would correspond to the usual round function,</p>
+<p role="indent">We could demonstrate good code reuse (as well as good procedural abstraction)
+by scaling the input value and reusing the functionality already provided in the math
+library’s Math.round() method. We could further define a roundToCents() method
+that used our generalized round method. Finally, we could place all of these methods
+into RoundUtils Java class for good organization.</p>
+</example>
+</sec>
+</document>
+<document>
+   <sec id="30">
+      <titel>Error Handling & Exceptions</titel>
+<p role="indent">Java supports error handling through the use of exceptions. Java has many different
+predefined types of exceptions that you can use in your own code. It also allows
+you to define your own exception types by creating new classes that inherit from the
+predefined classes. Java uses the standard try-catch-finally control structure to
+handle exceptions and allows you to throw your own exceptions.</p>
+<titel>Exceptions</titel>
+<p role="indent">Java defines a base class named Throwable . There are two majors subtypes of
+Throwable : Error and Exception . The Error class is used primarily for fatal
+errors such as the JVM running out of memory or some other extreme case that your
+code cannot reasonably be expected to recover from. There are dozens of types of
+exceptions that are subclasses of the standard Java Exception class defined by the
+JDK including IOException (and its subclasses such as FileNotFoundException ) or
+SQLException (when working with Structured Query Language (SQL) databases). An
+important subclass of Exception is RuntimeException which represent unchecked
+exceptions that do not need to be explicitly caught (see Section 30.1.4). We’ll mostly
+focus on this type of exception.</p>
+<titel>Catching Exceptions</titel>
+<p role="indent">To catch an exception in Java you can use the standard try-catch control block (and
+optionally use the finally block to clean up any resources). Let’s take, for example,
+the simple task of reading input from a user using Scanner and manually parsing its
+value into an integer. If the user enters a non-numeric value, parsing will fail and result
+in a NumberFormatException that we can then catch and handle. For example,</p>
+<p role="indent">In this example, we’ve simply displayed an error message to the standard error output
+and exited the program. That is, we’ve made the design decision that this error should
+be fatal. We could have chosen to handle this error differently in the catch block.
+The code above could have resulted in other exceptions. For example if the Scanner
+had failed to read the next token from the standard input, it would have thrown a
+NoSuchElementException . We can add as many catch blocks as we want to handle
+each exception differently.</p>
+<p role="indent">Note that the last catch block was written to catch a generic Exception . This last
+block will essentially catch any other type of exception. Much like an if-else-if
+statement, the first type of exception that is caught is the block that will be executed
+and they are all mutually exclusive. Thus, a “catch all” block like this should always be
+the last catch block. The most specific types of exceptions should be caught first and
+the most general types should be caught last.</p>
+<titel>Throwing Exceptions</titel>
+<p role="indent">We can also manually throw an exception. For example, we can throw a generic
+RuntimeException using the following.
+1 throw new RuntimeException("Something went wrong");
+By using a generic RuntimeException , we can attach a message to the exception (which
+can be printed by code that catches the exception). If we want more fine-grained control
+over the type of exceptions, we need to define our own exceptions.</p>
+<titel>Creating Custom Exceptions</titel>
+<p role="indent">To create your own exceptions, you need to create a new class to represent the exception
+and make it extend RuntimeException by using the keyword extends . This makes
+your exception a subclass or subtype of the RuntimeException . This is a concept known
+as inheritance in OOP. Consider the example in the previous chapter of computing
+the roots of a quadratic polynomial. One possible error situation is when the roots are
+complex numbers. We could define a new Java class as follows.</p>
+ <target target-type="page" id="page_434">434</target>
+<titel>Checked Exceptions</titel>
+<p role="indent">A checked exception in Java is an exception that must be explicitly caught and han-
+dled. For example, the generic Exception class is a checked exception (others include
+IOException , SQLException , etc.). If a checked exception is thrown within a block of
+code then it must either be caught and handled within that block of code or the method
+must be specified to explicitly throw the exception. For example, the method</p>
+<p role="indent">Doing this, however, would force any code that called the processFile() method to
+surround it in a try-catch block and explicitly handle it (or once again, throw it back
+to the calling method).The point of a checked exception is to force code to deal with potential issues that can be
+reasonably anticipated (such as the unavailability of a file). However, from another point
+of view checked exceptions represent the exact opposite goal of error handling. Namely,
+that a function or code block can and should inform the calling function that an error
+has occurred, but not explicitly make a decision on how to handle the error. A checked
+exception doesn’t make the full decision for the calling function, but it does eliminate
+ignoring the error as an option from the calling function.</p>
+<p role="indent">Java also supports unchecked exceptions which do not need to be explicitly caught. For
+example, NumberFormatException or NullPointerException are unchecked excep-
+tions. If an unchecked exception is thrown and not caught, it bubbles up through the
+call stack until some piece of code does catch it. If no code catches it, it results in a fatal
+error and terminates the execution of the JVM.
+The RuntimeException class and any of its subclasses are unchecked exceptions. In
+our ComplexRootException example above, because we extended RuntimeException
+we made it an unchecked exception, allowing the calling function to decide not only how
+to handle it, but whether or not to handle it at all. If we had instead decided to extend
+Exception we would have made our exception a checked exception.</p>
+<p role="indent">exceptions were a mistake and their usage should be avoided. The rationale behind
+checked exceptions is summed up in the following quote from the Java documentation [7].
+Here’s the bottom line guideline: If a client can reasonably be expected to
+recover from an exception, make it a checked exception. If a client cannot do
+anything to recover from the exception, make it an unchecked exception
+The problem is that the JDK’s own design violates this principle. For example,
+FileNotFoundException is a checked exception; the reasoning being that a program
+could reprompt the user for a different file. The problem is the assumption that the
+program we are writing is always interactive. In fact most software is not interactive and
+is instead designed to interact with other software. Reprompting is not appropriate or
+even an option in the vast majority of cases.</p>
+<p role="indent">As another example, consider Java’s SQL library which allows you to programmatically
+connect to an SQL database. Nearly every method in the API explicitly throws a checked
+SQLException . It stretches the imagination to understand how our code or even a user
+would be able to recover (programmatically at least) from a lost internet connection or a
+bad password, etc. In general, you should use unchecked exceptions.</p>
+<titel>Enumerated Types</titel>
+<p role="indent">Another way to prevent errors is by restricting the values of a variable that a programmer
+is allowed to use. Java allows you to define a special class called an enumerated type
+which allow you to define a fixed list of possible values. For example, the days of the week
+or months of the year are possible values used in a date. However, they are more-or-less
+fixed (no one will be adding a new day of the week or month any time soon). An
+enumerated class allows us to define these values using human-readable keywords.
+To create an enumerated type class we use the keyword enum (short for enumeration)
+instead of class . Since an enumerated type is a class, it must follow the same rules.
+It must be in a .java source file of the same name. Inside the enum we provide a
+comma-delimited list of keywords to define our enumeration. Consider the followingexample.</p>
+<p role="indent">In the example, since the name of the enumeration is Day this declaration must be in a
+source file named Day.java . We can now declare variables of this type. The possible
+values it can take are restricted to SUNDAY , MONDAY , etc. and we can use these keywords
+in our program. However these values belong to the class Day and must be accessed
+statically. For example,</p>
+<p role="indent">Note the naming conventions: the name of the enumerated type follows the same
+upper camel casing that all classes use while the enumerated values follow an uppercase
+underscore convention. Though our example does not contain a value with multiple
+words, if it had, we would have used an underscore to separate them.
+Using an enumerated type has two advantages. First, it enforces that only a particular
+set of predefined values can be used. You would not be able to assign a value to a
+Day variable that was not already defined by the Day enumeration. Second, without
+an enumerated type we’d be forced to use a collection of magic numbers to indicate
+values. Even for something as simple as the days of the week we’d be constantly trying to
+remember: which day is Wednesday again? Do our weeks start with Monday or Sunday?
+By using an enumerated type these questions are mostly moot as we can use the more
+human-readable keywords and eliminate the guess work.</p>
+<titel>More Tricks</titel>
+<p role="indent">Every enum type has some additional built-in methods that you can use. For example,
+there is a values() method that can be called on the enum that returns an array of
+the enum ’s values. You can use an enhanced for loop to iterate over them, for example,Of course, we may want more human-oriented representations. To do this we couldoverride the class’s toString() method to return a better string representation. For
+example:Because enum types are full classes in Java, many more tricks can be used that leverage
+the power of classes including using additional state and constructors. We will cover
+these topics later.</p>
+</sec>
+</document>
+<document>
+   <sec id="31">
+      <titel>Arrays</titel>
+<p role="indent">Java allows you to declare and use arrays. Since Java is statically typed, arrays must
+also be typed when they are declared and may only hold that particular type of element.
+Since Java has automated garbage collection, memory management is greatly simplified.
+Finally, in Java, only locally scoped primitives and references are allocated on the program
+call stack. As such, there are no static arrays; all arrays are
+allocated in the heap space.</p>
+<titel>Basic Usage</titel>
+<p role="indent">To declare an array reference, you use syntax similar to declaring a regular variable, but
+you use square brackets to designate the variable as an array. Arrays for any type of
+variable can be created including primitives and objects.This example1 only declares 3 references that can refer to an array, it doesn’t actually
+create them as the references are all set to null . To create arrays of a particular size,
+we need to initialize them using the keyword Each of these initializations creates a new array (allocated on the heap) of the specified
+size (10, 20, and 5 respectively). These arrays can only hold values of the specified type,
+int , double , and String respectively. The default value for each element in these
+new arrays will be zero for the numeric types and null for object types. Alternatively,
+you could use a compound declaration/assignment syntax to initialize specific values:</p>
+<tite>Indexing</titel>
+<p role="indent">Once an array has been created, its elements can be accessed by indexing them. Java
+uses the standard 0-indexing scheme so the first element is at index 0, the second at index
+1, etc. Indexing an element involves using the square bracket notation and providing
+an integer index. Once indexed, an array element can be treated as a normal variable
+and can be used with other operators such as the assignment operator or comparison operators.</p>
+<p role="indent">Recall that an index is actually an offset. The compiler and system know exactly how
+many bytes each element takes and so an index i calculates exactly how many bytes
+from the first element the i-th element is located at. Consequently it is possible to index
+elements that are beyond the range of the array. For example, arr[-1] or arr[5]
+would attempt to access an element immediately before the first element and immediately
+after the last element. Obviously, these elements are not part of the array. If you
+attempt to access an element outside the bounds of an array, the JVM will throw an
+IndexOutOfBoundsException which is an unchecked RuntimeException thatyou can</p>
+<p role="indent">catch and handle if you choose. To prevent such an exception you can write code that
+does not exceed the bounds of the array. Java arrays have a special length property that
+gives you the size of the array. You can access the property using the dot operator, so
+arr.length would give the value 5 for the example above.</p>
+<p role="indent">In Java, arrays are always passed by reference. Though we did not make any changes
+to the contents of the passed array in the particular example, in general we could have.
+Any such changes would be realized in the calling method. Unfortunately, there is no
+mechanism by which we can prevent changes to arrays when passed to methods.2
+We can also create an array in a method and return it as a value. For example, the
+following method creates a deep copy of the given integer array. That is, a completely
+new array that is a distinct copy of the old array. In contrast, a shallow copy would be if
+we simply made one reference point to another reference.</p>
+<titel>Multidimensional Arrays</titel>
+<p role="indent">Java supports multidimensional arrays, though we’ll only focus on 2-dimensional arrays.
+To declare and allocate 2-dimensional arrays, we use two square brackets with two
+specified dimensions.</p>
+<target target-type="page" id="page_444">444</target>
+<titel>Dynamic Data Structures</titel>
+<p role="indent">The Java SDK provides a rich assortment of dynamic data structures as alternatives to
+arrays including lists, sets and maps. The classes that support and implement these data
+structures are defined in the Collections library under the java.util package. We will
+cover how to use some of these data structures, but we will not go into the details of how
+they are implemented nor the OOP concepts that underly them.
+The Java List is an interface that defines a dynamic list data structure. This data
+structure provides a dynamic collection that can grow and shrink automatically as you
+add and remove elements from it. It is an interface, so it doesn’t actually provide an
+implementation, just a specification for the publicly available methods that you can use.
+Two common implementations are ArrayList , which uses an array to hold elements,
+and LinkedList which stores elements in linked nodes.</p>
+<p role="indent">The first line creates a new instance of an ArrayList that is parameterized to hold
+Integer types. The second creates a new instance of a LinkedList that has been
+parameterized to only hold String types. The parameterization is specified by placing
+the parameterized type inside the angle brackets. Because of this parameterization, it
+would be a compiler error to attempt to add anything other than Integer s to the first
+list or anything other than String s to the second. Once these lists have been created,
+you can add and remove elements using the add() method.</p>
+<p role="indent">The order that you add elements is preserved, so in the first list, the first element would
+be 42, the second 81, and the last 17. You can remove elements by specifying an index
+of the element to remove. Like arrays, lists are 0-indexed.As you remove elements, the indices are “shifted” down, so that after removing the first
+element in the list a , 81 becomes the new first element. Removing the last then the
+first element in the list b leaves it with only one element, "World" as the first element(at index 0).</p>
+<p role="indent">Any attempt to access an element that lies outside the bounds of the List , will result
+in an IndexOutOfBoundsException just as with arrays. To stay within bounds you
+can use the size() method to determine how many elements are in the collection. In
+this example, values.size() would return an integer value of 3.
+Finally, most collections implement the Iterable interface which allows you iterate
+over the elements using an enhanced for loop just as with arrays.</p>
+<p role="indent">When this code executes we cannot expect any particular order of the three names. Any
+permutation of the three may be printed. If we executed the loop more than once we
+may even observe a different enumeration of the names!
+Finally, Java also supports a Map data structure which allows you to store key-value
+pairs. The keys and values can be any object type and are specified by two parameters
+when you create the map. A common implementation is the HashMap </p>
+</sec>
+</document>
+<document>
+   <sec id="32">
+      <target target-type="page" id="page_449">449</target>
+      <titel>Strings</titel>
+<p role="indent">As we’ve previously seen, Java has a String class in the standard JDK. Internally, Java
+strings are stored as arrays of characters. However, because of the String class, we
+never directly interact with this representation. Making using strings much easier than
+in other languages. Java strings have also supported Unicode since version 1.
+Java provides many methods as part of the String class that can be used to process
+and manipulate strings. These methods do not change the strings since strings in Java
+are immutable. Instead, these methods operate by returning a new modified string that
+can then be stored in a variable.</p>
+<titel>Basics</titel>
+<p role="indent">Note that the reassignment in the last line in the example does not change the original
+string. It just makes the variable firstName point to a new string. If there are no other
+references to the old string, it becomes eligible for garbage collection and the JVM takes
+care of it. Strings can be copied using the String class’s copy constructor:
+String copy = new String(firstName);
+However, since strings are immutable, there is rarely reason to create such a deep copy.
+Though you can’t change individual characters in a string, you can
+access them using</p>
+<titel>String Methods</titel>
+<p role="indent">The String class provides dozens of convenient methods that allow you to process
+and modify strings. We highlight a few of the more common ones here. A full list of
+supported functions can be found in standard documentation.</p>
+<titel>Concatenation</titel>
+<p role="indent">Java has a concatenation operator built into the language. The familiar plus sign, + can
+be used to combine one or more strings by appending them to each other. Concatenation
+results in a new string.When used with objects, the concatenation operator internally invokes the object’s
+toString() method. The plus operator as a concatenation operator is actually syntactic
+sugar. When the code is compiled, it is actually replaced with equivalent code that uses a
+series of the StringBuilder class’s (a mutable version of the String class) append()
+method. The compiler will actually replace the code using the concatenation operator
+with code that does not use the concatenation operator. The example above would be
+replaced with something like the following.</p>
+<titel>Computing a Substring</titel>
+<p role="indent">There are two methods that allow you to compute a substring of a string. The first allows
+you to specify a beginning index with the entire remainder of the string being included
+in the returned string. The second allows you to specify a beginning index as well as an
+ending index. In both cases, the beginning index is inclusive (that is the resulting string
+includes the character at that index), but in the second, the ending index is exclusive
+(the character at the end index is not included).</p>
+<p role="indent">The code above will not print anything even though the strings a and b have the same
+content. This is because a == b is comparing the memory address of the two variables.
+Since they point to different memory addresses (created by two separate calls to the
+constructors) they will not be equal.
+Instead, the String class provides a compareTo() method1that takes another string
+and returns something negative, zero, or something positive depending on the relative
+lexicographic ordering of the strings.</p>
+<p role="indent">In the last example, "Apple" precedes "apple" since uppercase letters are ordered
+before lowercase letters according to the ASCII table. We can also make case-insensitive
+comparisons using the compareToIgnoreCase() method which works the same way.
+Here, d.compareToIgnoreCase("apple") will return zero as the two strings are the
+same ignoring the cases.Note that the commonly used equals() method only returns true or false depending
+on whether or not two strings are the same or different. They cannot be used to provide
+a relative ordering of two strings.</p>
+<target target-type="page" id="page_455">455</target>
+<titel>Tokenizing</titel>
+<p role="indent">Recall that tokenizing is the process of splitting up a string using some delimiter. For
+example, the comma delimited string, "Smith,Joe,12345678,1985-09-08" contains
+four pieces of data delimited by a comma. Our aim is to split this string up into four
+separate strings so that we can process each one.
+Java provides a very simple method to do this called split() that takes a string
+delimiter and returns an array of strings containing the tokens. For example,</p>
+<p role="indent">The delimiter this method uses is actually a regular expression; a sequence of characters
+that define a search pattern in which special characters can be used to define complex
+patterns. For example, the complex expression,
+will match any valid numerical value including scientific notation. We will not cover
+regular expressions in depth, but to demonstrate their usefulness, here’s an example by
+which you can split a string along any and all whitespace:</p>
+<titel>File I/O</titel>
+<p role="indent">Though there are several ways that you can do file input, the easiest is to use the
+familiar Scanner class. We’ve previously used this class to read from the standard
+input, System.in , but it can also be used to read from a file using the File class
+(in the java.io package). The File class is just a representation of a file resource
+and does not represent the actual file (it cannot be opened and closed). To initialize a
+Scanner to read from a file you can use the following.</p>
+<p role="indent">Though there are several ways that you can do file input, the easiest is to use the
+familiar Scanner class. We’ve previously used this class to read from the standard
+input, System.in , but it can also be used to read from a file using the File class
+(in the java.io package). The File class is just a representation of a file resource
+and does not represent the actual file (it cannot be opened and closed). To initialize a
+Scanner to read from a file you can use the following.</p>
+<p role="indent">Though there are several ways that you can do file input, the easiest is to use the
+familiar Scanner class. We’ve previously used this class to read from the standard
+input, System.in , but it can also be used to read from a file using the File class
+(in the java.io package). The File class is just a representation of a file resource
+and does not represent the actual file (it cannot be opened and closed). To initialize a
+Scanner to read from a file you can use the following.</p>
+<p role="indent">Using the Scanner class to do file input offers a more abstract interaction with a file.
+It also uses a buffered input stream for performance. Binary files can still be read using
+nextByte() . However, when dealing with binary files, the better solution is to use a
+class that models and abstracts the underlying file. For example, if you are reading or
+writing an image file, you should use the java.awt.Image class to read and write to
+files. The JDK and other libraries offer a wide variety of classes to
+model all kinds of data.</p>
+<titel>File Output</titel>
+<p role="indent">There are several ways to achieve file output, but we’ll look at the simplest and most
+useful way. Java provides a PrintWriter class which offers many convenient methods for
+writing primitive and String types in a formatted manner. It has the usual print()
+and println() methods that we are familiar with as well as a printf() style method
+for formatting.PrintWriter is also buffered, depending on how you instantiate it, it might “flush” its
+buffer after every endline character or you may do it manually by invoking the flush()method.</p>
+<p role="indent">The close() method will conveniently close all the underlying resources and flush the
+buffer for us, writing any buffered data to the file. In addition, PrintWriter implements
+AutoCloseable and so it can be used in a try-catch-with resources statement.
+Another “convenience” of PrintWriter is that is “swallows” exceptions (just as the
+Scanner class did). That means we don’t have to deal explicitly with the checked
+IOException s that the underlying class(es) throw as the PrintWriter silently catches
+them (though doesn’t handle them). However, this can also be viewed as a disadvantage
+in that if we want to do error handling, we need to manually check if there was an
+error (using checkError() ). The PrintWriter class is intended mostly for formatted
+output. It does not provide a way to write binary data to an output file. Just as with
+binary input, it is best to use a class that abstracts the file type and data so that we
+don’t have to deal with the low-level details of the binary data.</p>
+<p role="indent">This example uses a try-with-resources statement so the FileOutputStream will auto-
+matically be closed for us. You could wrap a FileOutputStream in a BufferedWriter ,
+but it will likely not gain you anything in terms of performance. A buffered output
+stream is better if your writes are frequent and “small.” Here small means smaller than
+the size of the buffer ( BufferedWriter is typically 8KB). Writing several individual
+integer values for example would be better done by buffering them and writing them
+all at once. In our example, we simply wanted to dump a bunch of data, likely more
+than 8KB in practice, all at once. Moreover, using a BufferedWriter would lose us
+the ability to write raw byte data.</p>
+</sec>
+</document>
+<target target-type="page" id="page_381">381</target>
+<document>
+<sec id="34">
+   <titel>Objects</titel>
+<p role="indent">Java is a class-based object-oriented programming language, meaning that it facilitates
+the creation of objects through the use of classes. Classes are essentially “blueprints”
+for creating instances of objects. We’ve been implicitly using classes all along since
+everything in Java is a class or belongs to a class. Now, however, we will start using
+classes in more depth rather than simply using static methods.
+An object is an entity that is characterized by identity, state and behavior. The identity
+of an object is an aspect that distinguishes it from other objects. The variables and
+values that a variable takes on within an object is its state. Typically the variables that
+belong to an object are referred to as member variables. Finally, an object may also
+have functions that operate on the data of an object. In the context of object-oriented
+programming, a function that belongs to an object is referred to as a member method.</p>
+<p role="indent">As a class-based object-oriented language, Java implements objects using classes. A
+class is essentially a blueprint for creating instances of the class. A class simply specifies
+the member variables and member methods that belong to instances of the class. We
+can create actual instances through the use of special constructor methods. To begin,
+let’s define a class that models a student by defining member variables to support a first
+name, last name, a unique identifier, and GPA.
+To declare a class, we use the class keyword. Inside the class (denoted by curly
+brackets), we place any code that belongs to the class. To declare member variables
+within a class, we use the normal variable declaration syntax, but wedo so outside any methods.</p>
+<titel>Data Visibility</titel>
+<p role="indent">Recall that encapsulation involves not only the grouping of data, but the protection
+of data. To provide for the protection of data, Java defines several visibility keywords
+that specify what segments of code can “see” the variables. Visibility in this context
+determines whether or not a segment of code can access and/or modify the variable’s
+value. Java defines four levels of visibility using they keywords public , protected
+and private (a fourth level is defined by the absence of any of these keywords). Each
+of these keywords can be applied to both member variables and member methods.</p>
+<p role="indent">Table summarizes these four keywords with respect to their access levels. It is
+important to understand that protection in the context of encapsulation and does not
+involve protection in the sense of “security.” The protection is this context is a design
+principle. Limiting the access of variables only affects how the rest of the code base
+interacts with our class and its data. Encapsulation can easily be “broken” by other</p>
+<p role="indent">We now update our class declaration to incorporate these visibility keywords. In general,
+it is best practice to make member variables private and control access to them via
+accessor and mutator methods (see below) unless there is a compelling design reason to
+increase their visibility.</p>
+<titel>Methods</titel>
+<p role="indent">The third aspect of encapsulation involves the grouping of methods that act on an object’s
+data (its state). Within a class, we can declare member methods using the syntax we’re
+already familiar with. We declare a member method by providing a signature and body.
+We can use the same visibility keywords as with member variables in order to allow or
+restrict access to the methods. With methods, visibility and access determine whether or
+not the method may be invoked.</p>
+<p role="indent">In contrast to the methods we defined in Chapter 29, when defining a member method,
+we do not use the static keyword. Making a variable or a method static means that
+the method belongs to the class and not to instances of the class. We add to our example
+by providing two public methods that compute and return a result on the member
+variables. We also use Javadoc style comments to document each member method.</p>
+<titel>Accessor & Mutator Methods</titel>
+<p role="indent">Since we have made all the member variables private , no code outside the class may
+access or modify their values. It is generally good practice to make member variables
+private to restrict access. However, if we still want code outside the
+object to or mutate (that is, change) an instance’s variables, we can define accessor and mutator
+methods (or just simply getter and setter methods)</p>
+<p role="indent">the reference variable s is how we can refer to it. This variable, however, exists outside
+the class. Inside the class, we need a way to refer to the instance itself. In Java we use
+the keyword this to refer to the instance inside the class. For example, the member
+variables of an instance can be accessed using the this keyword along with the dot
+operator (more below). In our example, this.firstName would refer to the instance’s
+firstName and not to the parameter variable. Even when it is not necessary to use the
+this keyword (as in the getter example above) it is still best practice to do so. Our
+updated getters and setter methods would thus look like the following.</p>
+<p role="indent">One advantage to using getters and setters (as opposed to naively making everything
+public ) is that you can have greater control over the values that your variables can
+take. For example, we may want to do some data validation by rejecting null values or
+invalid values. For example:</p>
+<p role="indent">Controlling access of member variables through getters and setters is good encapsulation.
+Doing so makes your code more predictable and more testable. Making your member
+variables public means that any piece of code can change their values. There is no way
+to do validation or prevent bad values.
+In fact, it is good practice to not even have setter methods. If the value of member
+variables cannot be changed, it makes the object immutable. We’ve seen this before with
+the built-in wrapper classes ( Integer , String , etc.). Immutability is a nice property
+because it makes instances of the class thread-safe.</p>
+<p role="indent">the class in a multithreaded program without having to worry about threads changing
+the state of instances on one another. Immutable classes are also safer to use in certain
+collections such as a Set . Elements in a Set are unique; attempting to add a duplicate
+element will have no effect on the Set . However, if the elements we add are mutable,
+we could end up with duplicates (see Section 34.5).</p>
+</sec>
+</document>
+<target target-type="page" id="page_379">379</target>
+<document>
+   <sec id="4">
+      <titel>Recursion</titel>
+<p role="indent">Java supports recursion with no special syntax necessary. However, as an object-oriented
+language, recursion is generally expensive and iterative or other non-recursive solutions
+are generally preferred. We present a few examples to demonstrate how to write recursive
+methods in Java. The first example of a recursive method we gave was the toy count
+down example. In Java it could be implemented as follows.</p>
+<p role="indent">As another example that actually does something useful, consider the following recursive
+summation method that takes an array and an index variable. The recursion works as
+follows: if the index variable has reached the size of the array, it stops and returns zero
+(the base case). Otherwise, it makes a recursive call to recSum() , incrementing the
+index variable by 1. When the method returns, it adds its result to the i-th element in
+the array. To invoke this method we would call it with an initial value of 0 for the indexvariable:</p>
+<p role="indent">Java provides an arbitrary precision data type, BigInteger that can be used to compute
+arbitrarily large integer values. Since Fibonacci numbers grow exponentially, using an
+int we could only represent up to to F45. Using BigInteger we can support much
+larger values. An example:</p>
+</sec>
+</document>
+<document>
+   <sec id="36">
+      <titel>Searching & Sorting</titel>
+<p role="indent">Java provides several methods to search and sort arrays as well as List s of elements of
+any type. These methods are able to operate on collections of any type because there are
+several overloaded versions of these functions as well as versions that take a Comparator
+object that specifies how the elements should be ordered.</p>
+<titel>Comparators</titel>
+<p role="indent">Let’s consider a “generic” Quick Sort algorithm as was presented in Algorithm 12.6. The
+algorithm itself specifies how to sort elements, but it doesn’t specify how they are ordered.
+The difference is subtle but important. Quick Sort needs to know when two elements, a, b
+are in order, out of order, or equivalent in order to decide which partition each element
+goes in. However, it doesn’t “know” anything about the elements a and b themselves.
+They could be numbers, they could be strings, they could be user-defined objects.
+A sorting algorithm still needs to be able to determine the proper ordering in order to
+sort. In Java this is achieved by using a Comparator object, which is responsible for
+comparing two elements and determining their proper order. A Comparator<T> is an
+interface in Java that specifies a single method:</p>
+<p role="indent">There is no guarantee on the value’s magnitude, it does not necessarily return −1 or +1;
+it just returns something negative or positive. We’ve previously seen this pattern when
+comparing strings and other wrapper classes. Each of the standard types implements</p>
+<p role="indent">something similar, the Comparable interface, that specifies a compareTo() method
+with the same basic contract. Strings for example, are ordered in lexicographic ordering.
+Numeric types such as Integer and Double also have compareTo() methods that
+order elements in ascending order. Java refers to these built-in orderings as “natural”
+orderings.For user-defined classes, however, we need to specify how to order them. We could use the
+Comparable<T> interface as the built-in wrapper classes have, but using a Comparator
+is more flexible. Making a class Comparable locks you into one “natural” ordering. If
+you wanted a different ordering, you would still have to use a Comparator . Even for the
+wrapper classes, if we wanted a descending order, we would need to use a Comparator .
+As an example, let’s write a Comparator that orders Integer types in ascending order,
+matching the “natural” ordering already defined.</p>
+<p role="indent">This is new syntax. When we create a Comparator in Java we are creating a new instance
+of a class. However, we didn’t define a class. We didn’t use public class... nor did
+we place it into a .java source file. Instead, this is an anonymous class declaration.
+The class we’ve created has no name; the cmpInt is the variable’s name, but the class
+itself has no name, its “anonymous.” This syntax allows us to define and instantiate a
+class inline without having to create a separate class source file. This is an advantage
+because we generally do not need multiple instances of a Comparator ; they would all
+have the same functionality anyway. An anonymous class allows us to create ad-hoc
+classes with a one-time (or a single purpose) use.</p>
+<p role="indent">this issue by rearranging our cases so that the equality is our final case, avoiding the
+use of the equality operator. Even better, however, we can exploit the built-in natural
+ordering of the integers by using the compareTo() method.</p>
+<p role="indent">We might be tempted to instead reuse the original comparator and write line 3 above
+simply asreturn cmpInt(b, a);
+However, Java will not allow you to reference another “outside” variable like this inside a
+Comparator object. An anonymous class in Java is a sort-of closure; a function that has
+a scope in which variables are bound. In this case, the anonymous class has a reference to
+the cmpInt variable, but it is not necessarily “bound” as the variable could be reassigned
+outside the Comparator . If we want to do something like this, Java forces us to make
+the cmpInt variable final so that it cannot be changed.</p>
+<target target-type="page" id="page_487">487</target>
+<titel>Searching & Sorting</titel>
+<p role="indent">Java Set and List collections provide several linear search methods. Both have a
+public boolean contains(Object o) method that returns true or false depend-
+ing on whether or not an object matching o is in the collection. The List collection has
+an additional public int indexOf(Object o) method that returns the index of the
+first matched element and −1 if no such element is found ( Set s are unordered and have
+no indices, so this method would not apply). All of these functions are equality-based
+and they do not take a Comparator object. Instead, the elements are compared using
+the object’s equals() (and possibly hashCode() ) method. The first element x such
+that x.equals(o) returns true is the element that is determined to match. For this
+reason, it is important to override both of these methods when designing objects (see
+Section 36.3.3).</p>
+<titel>Other Considerations</titel>
+<p role="indent">The Java Collections framework also provides several sorted data structures. Though
+an ordered collection such as a List can be sorted calling the Collections.sort()
+method, a sorted data structure maintains an ordering. As you add elements to the data
+structure, they are inserted in the appropriate spot. Such data structures also prevent
+you from arbitrarily inserting elements in any order.
+Java defines the SortedSet<T> interface for sorted collections with a TreeSet<T>
+implementation.2 You can construct a TreeSet<T> by providingto use to maintain the ordering (alternatively, you may omit the Comparator and the
+TreeSet will use the natural ordering of elements).</p>
+<p role="indent">When using a SortedSet it is important that the Comparator properly orders all
+elements. A SortedSet is still a Set : it does not allow duplicate elements. If the
+Comparator you use returns zero for any element that you attempt to insert, it will
+not be inserted. To demonstrate how this might fail, consider our byName Comparator
+for Student objects. Suppose two students have the same first name and last name,
+“John Doe” and “John Doe,” but have different IDs (as they are different people). The
+Comparator would return 0 for these two objects because they have the same first/last
+name, even though they are distinct people. Only one of these objects could exist in the
+SortedSet . To solve this problem, it is important to define Comparator s that “break
+ties” appropriately. In this case, we would want to modify the Comparator to return a
+comparison of IDs if the first and last name are the same.</p>
+<titel>Importance of equals and hashCode Methods<titel>
+<p role="indent">Recall that in Chapter 34 we briefly discussed the importance of overloading the
+equals() and hashCode() methods of our objects. We reiterate this in the con-
+text of searching. Recall that the Set and List collections provide linear search
+methods that do not require the use of a Comparator . This is because the collections
+use the object’s equals() to determine when a particular instance has been found. In
+the case of hash-based data structures such as HashSet , the hashCode</p>
+<p role="indent">If we do not override the equals() and hashCode() methods, at the end of this
+code snippet, the set will contain both of the Student instances even though they are
+conceptually the same object (all of their member variables will have the same values).
+However, if we do override the equals() and hashCode() methods as described in
+Section 34.5, then the code snippet above would result in the Set only having one object
+(the first one added). This is because during the attempt to add the second instance, the
+equals() method would have returned true when compared to the first instance and
+the duplicate element would not have been added to the Set (as Set s do not allowduplicates).</p>
+<titel>Java 8: Lambda Expressions</titel>
+<p role="indent">Java 8 introduced a lot of functional-style syntax, including lambda expressions. Lambda
+expressions are essentially anonymous functions that can be passed around to other
+methods or objects. One use for lambda expressions is if we want to sort a List with
+respect to one data field, we need not build a full Comparator . Instead we can use the
+following syntax.The new syntax is the use of the arrow operator as a lambda expres-
+sion. In this case, it maps a pair, (a, b) to the value of the expression
+a.getLastName().compareTo(b.getLastName()) (which takes advantage of the fact
+that strings implement the Comparable interface). With respect to Comparator s, we
+can use the following syntax to build a more complex ordering.</p>
+<p role="indent">There are several other convenient methods provided by the updated Comparator
+interface. For example, the reversed() member method returns a new Comparator
+that defines the reversed order. The static methods, nullsFirst</p>
+</sec>
+</documnet>
+</body>
+</book part>
+  
